@@ -1,0 +1,102 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-integration:
+    name: Lint, Type-Check & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Run Vitest integration tests
+        run: npm test
+
+  e2e-playwright:
+    name: Functional & Security Headers E2E (Playwright)
+    needs: quality-and-integration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_ephemeral_pg_password
+          POSTGRES_DB: biti_asadero_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:ci_ephemeral_pg_password@localhost:5432/biti_asadero_test
+      DB_DRIVER: pg
+      NEXT_PUBLIC_APP_NAME: Biti Asadero
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "34600123456"
+      NEXT_PUBLIC_CURRENCY: EUR
+      NEXT_PUBLIC_LOCALE: es-ES
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate ephemeral CI secrets
+        run: |
+          echo "AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "SEED_ADMIN_PASSWORD=Adm!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+          echo "SEED_CASHIER_PASSWORD=Caj!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+          echo "SEED_CUSTOMER_PASSWORD=Cli!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+
+      - name: Push schema & seed test database
+        run: |
+          npx drizzle-kit push --force
+          npx tsx src/db/seed.ts
+
+      - name: Build Next.js production bundle
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

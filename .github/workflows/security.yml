@@ -1,0 +1,131 @@
+name: Security & OWASP Top 10 Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  dependency-audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit high and critical vulnerabilities
+        run: npm audit --audit-level=high
+
+  sast-semgrep:
+    name: Static Analysis (Semgrep OWASP Top 10)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep
+        run: pip install --no-cache-dir semgrep
+
+      - name: Run Semgrep SAST scan
+        run: |
+          semgrep scan \
+            --config p/owasp-top-ten \
+            --config p/typescript \
+            --config p/nextjs \
+            --error \
+            src/
+
+  owasp-zap-baseline:
+    name: OWASP ZAP Baseline & HTTP Headers Scan
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_ephemeral_pg_password
+          POSTGRES_DB: biti_asadero_zap
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:ci_ephemeral_pg_password@localhost:5432/biti_asadero_zap
+      DB_DRIVER: pg
+      NEXT_PUBLIC_APP_NAME: Biti Asadero
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "34600123456"
+      NEXT_PUBLIC_CURRENCY: EUR
+      NEXT_PUBLIC_LOCALE: es-ES
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install & build app
+        run: |
+          npm ci
+          echo "AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "SEED_ADMIN_PASSWORD=Adm!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+          echo "SEED_CASHIER_PASSWORD=Caj!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+          echo "SEED_CUSTOMER_PASSWORD=Cli!$(openssl rand -hex 8)" >> "$GITHUB_ENV"
+
+      - name: Prepare database and start server
+        run: |
+          npx drizzle-kit push --force
+          npx tsx src/db/seed.ts
+          npm run build
+          nohup npm run start -- -H 127.0.0.1 -p 3000 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/api/health; then break; fi
+            sleep 2
+          done
+
+      - name: Verify hardened HTTP security headers
+        run: |
+          HEADERS=$(curl -sI http://127.0.0.1:3000/)
+          echo "$HEADERS"
+          echo "$HEADERS" | grep -qi "x-frame-options: DENY"
+          echo "$HEADERS" | grep -qi "x-content-type-options: nosniff"
+          echo "$HEADERS" | grep -qi "content-security-policy:"
+          echo "$HEADERS" | grep -qi "strict-transport-security:"
+
+      - name: Run OWASP ZAP Baseline (Docker)
+        run: |
+          docker run --rm --network host \
+            -v "${{ github.workspace }}:/zap/wrk/:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:3000 -I -r zap-report.html
+
+      - name: Upload ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owasp-zap-report
+          path: zap-report.html
+          retention-days: 7
