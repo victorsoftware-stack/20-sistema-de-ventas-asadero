@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #fbf7f2;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f3eae0;
+    --text-primary: #211510;
+    --text-muted: #665047;
+    --accent-ember: #c8431f;
+    --accent-amber: #d9822b;
+    --border-rustic: #e2d4c5;
+  }
+
+  .dark {
+    --bg-canvas: #14100e;
+    --bg-surface: #1e1714;
+    --bg-surface-alt: #281e1a;
+    --text-primary: #f7efe5;
+    --text-muted: #bba99a;
+    --accent-ember: #ea582b;
+    --accent-amber: #f59e0b;
+    --border-rustic: #3a2b24;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-rustic {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+/* Subtle charcoal grain & ember atmosphere background */
+.charcoal-grain {
+  background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(217, 78, 40, 0.14) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      rgba(229, 154, 60, 0.11) 0%,
+      transparent 40%
+    );
+}
+
+.dark .charcoal-grain {
+  background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(234, 88, 43, 0.18) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 88%,
+      rgba(245, 158, 11, 0.12) 0%,
+      transparent 42%
+    );
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
