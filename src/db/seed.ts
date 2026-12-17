@@ -138,7 +138,7 @@ export async function runSeed() {
         "Pollo entero de corral girado lentamente al espiedo sobre brasas vivas de carbón con especias de la casa.",
       descriptionEn:
         "Whole free-range chicken slow-turned on the spit over live charcoal embers with house spices.",
-      priceCents: 1690,
+      priceCents: 3800000,
       imageUrl: "/images/menu/grilled-breast.jpg",
       cutType: "WHOLE_CHICKEN",
       badge: "BEST_SELLER",
@@ -158,7 +158,7 @@ export async function runSeed() {
         "Piel dorada y crujiente con romero, tomillo, ajo asado y jugo natural de cocción al carbón.",
       descriptionEn:
         "Crispy golden skin infused with rosemary, thyme, roasted garlic, and natural charcoal drippings.",
-      priceCents: 1750,
+      priceCents: 4000000,
       imageUrl: "/images/menu/whole-chicken.jpg",
       cutType: "WHOLE_CHICKEN",
       badge: "SMOKED",
@@ -178,7 +178,7 @@ export async function runSeed() {
         "Corte generoso de medio pollo asado al carbón acompañado de tomate y cebolla asada, pan plano y salsa alioli.",
       descriptionEn:
         "Generous half-chicken cut grilled over charcoal with charred tomato, onion, flatbread, and garlic sauce.",
-      priceCents: 1090,
+      priceCents: 2200000,
       imageUrl: "/images/menu/sliced-breast.jpg",
       cutType: "HALF_CHICKEN",
       badge: "BEST_SELLER",
@@ -198,7 +198,7 @@ export async function runSeed() {
         "Nuestro corte tradicional de medio pollo jugoso con piel tostada al punto y toque ahumado.",
       descriptionEn:
         "Our signature juicy half-chicken cut with blistered golden skin and smoky finish.",
-      priceCents: 990,
+      priceCents: 2000000,
       imageUrl: "/images/menu/half-chicken.jpg",
       cutType: "HALF_CHICKEN",
       badge: null,
@@ -218,7 +218,7 @@ export async function runSeed() {
         "Corte individual de cuarto trasero o pechuga al carbón servido con bol de ensalada fresca de temporada.",
       descriptionEn:
         "Single quarter leg or breast cut roasted over charcoal served with a fresh seasonal salad bowl.",
-      priceCents: 750,
+      priceCents: 1400000,
       imageUrl: "/images/menu/quarter-chicken.jpg",
       cutType: "QUARTER_CHICKEN",
       badge: null,
@@ -238,7 +238,7 @@ export async function runSeed() {
         "8 piezas selladas directamente sobre la parrilla de carbón vivo con glaseado ahumado o picante a elección.",
       descriptionEn:
         "8 pieces seared directly over live charcoal grates with your choice of smoky BBQ or spicy glaze.",
-      priceCents: 950,
+      priceCents: 2100000,
       imageUrl: "/images/menu/charcoal-wings.jpg",
       cutType: "THIGHS_WINGS",
       badge: "SPICY",
@@ -258,7 +258,7 @@ export async function runSeed() {
         "Ideal para compartir: cortes de pollo al carbón, arroz especiado, patatas fritas doradas y salsa cremosa de la casa.",
       descriptionEn:
         "Made to share: charcoal chicken cuts, spiced yellow rice, golden fries, and creamy house sauce.",
-      priceCents: 2490,
+      priceCents: 5500000,
       imageUrl: "/images/menu/family-combo.jpg",
       cutType: "FAMILY_COMBO",
       badge: "FAMILY_PACK",
@@ -278,7 +278,7 @@ export async function runSeed() {
         "Dos cuartos de pollo al carbón, dos raciones de patatas rústicas y dos limonadas naturales.",
       descriptionEn:
         "Two charcoal chicken quarters, two portions of rustic potatoes, and two fresh lemonades.",
-      priceCents: 1890,
+      priceCents: 3900000,
       imageUrl: "/images/menu/sliced-breast.jpg",
       cutType: "FAMILY_COMBO",
       badge: "FAMILY_PACK",
@@ -298,7 +298,7 @@ export async function runSeed() {
         "Corte bastón dorado al momento con sal marina gruesa, ideales para acompañar cualquier corte de pollo.",
       descriptionEn:
         "Freshly fried golden shoestring potatoes finished with flaky sea salt.",
-      priceCents: 380,
+      priceCents: 800000,
       imageUrl: "/images/menu/crispy-fries.jpg",
       cutType: "SIDE",
       badge: null,
@@ -318,7 +318,7 @@ export async function runSeed() {
         "Patatas doradas al horno de leña y carbón con mantequilla de ajo y toque crujiente de queso curado.",
       descriptionEn:
         "Wood-and-charcoal roasted smashed potatoes with garlic butter and crispy aged cheese.",
-      priceCents: 450,
+      priceCents: 950000,
       imageUrl: "/images/menu/roasted-potatoes.jpg",
       cutType: "SIDE",
       badge: "SMOKED",
@@ -338,7 +338,7 @@ export async function runSeed() {
         "Exprimida al instante con limones frescos, hielo picado y toque botánico refrescante.",
       descriptionEn:
         "Freshly squeezed lemon juice over crushed ice with a crisp botanical infusion.",
-      priceCents: 320,
+      priceCents: 700000,
       imageUrl: "/images/menu/lemonade-jar.jpg",
       cutType: "DRINK",
       badge: null,
@@ -358,7 +358,7 @@ export async function runSeed() {
         "Infusión fría de té con especias suaves y rodajas de lima fresca.",
       descriptionEn:
         "Cold-brewed spiced iced tea served with fresh lime wheels over ice.",
-      priceCents: 300,
+      priceCents: 650000,
       imageUrl: "/images/menu/citrus-drink.jpg",
       cutType: "DRINK",
       badge: null,

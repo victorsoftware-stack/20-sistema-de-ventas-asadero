@@ -87,8 +87,8 @@ export function PosTerminal({
   }, [ticketLines]);
 
   const deliveryFeeCents =
-    serviceType === "DELIVERY" && subtotalCents > 0 && subtotalCents < 2500
-      ? 250
+    serviceType === "DELIVERY" && subtotalCents > 0 && subtotalCents < 5000000
+      ? 500000
       : 0;
   const totalCents = subtotalCents + deliveryFeeCents;
 
@@ -574,7 +574,7 @@ export function PosTerminal({
                         }`}
                       >
                         {changeDueCents === null
-                          ? "0,00 €"
+                          ? "$ 0"
                           : formatCurrency(Math.max(0, changeDueCents), locale)}
                       </div>
                     </div>

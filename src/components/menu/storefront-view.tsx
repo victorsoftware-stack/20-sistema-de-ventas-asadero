@@ -54,14 +54,14 @@ export function StorefrontView({
       if (onlyFeatured && !p.isFeatured) {
         return false;
       }
-      if (priceFilter === "under10" && p.priceCents > 1000) return false;
+      if (priceFilter === "under10" && p.priceCents > 1500000) return false;
       if (
         priceFilter === "10to20" &&
-        (p.priceCents < 1000 || p.priceCents > 2000)
+        (p.priceCents < 1500000 || p.priceCents > 3500000)
       ) {
         return false;
       }
-      if (priceFilter === "over20" && p.priceCents <= 2000) return false;
+      if (priceFilter === "over20" && p.priceCents <= 3500000) return false;
 
       if (q) {
         const text =

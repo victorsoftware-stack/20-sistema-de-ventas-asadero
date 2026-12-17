@@ -18,8 +18,8 @@ import { formatCurrency } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { PaymentMethod, ServiceType } from "@/db/schema";
 
-const FREE_DELIVERY_THRESHOLD = 2500;
-const STANDARD_DELIVERY_FEE = 250;
+const FREE_DELIVERY_THRESHOLD = 5000000;
+const STANDARD_DELIVERY_FEE = 500000;
 
 export function CartDrawer() {
   const {

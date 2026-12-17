@@ -61,8 +61,8 @@ jobs:
       NEXT_PUBLIC_APP_NAME: Biti Asadero
       NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
       NEXT_PUBLIC_WHATSAPP_NUMBER: "34600123456"
-      NEXT_PUBLIC_CURRENCY: EUR
-      NEXT_PUBLIC_LOCALE: es-ES
+      NEXT_PUBLIC_CURRENCY: COP
+      NEXT_PUBLIC_LOCALE: es-CO
 
     steps:
       - uses: actions/checkout@v4

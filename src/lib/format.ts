@@ -1,20 +1,21 @@
 export type SupportedLocale = "es" | "en";
 
-export const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_CURRENCY || "EUR";
+export const DEFAULT_CURRENCY = process.env.NEXT_PUBLIC_CURRENCY || "COP";
 export const DEFAULT_NUMBER_LOCALE =
-  process.env.NEXT_PUBLIC_LOCALE || "es-ES";
+  process.env.NEXT_PUBLIC_LOCALE || "es-CO";
 
 export function formatCurrency(
   cents: number,
   locale: SupportedLocale = "es"
 ): string {
   const amount = (Number.isFinite(cents) ? cents : 0) / 100;
-  const intlLocale = locale === "en" ? "es-ES" : DEFAULT_NUMBER_LOCALE;
+  const intlLocale = locale === "en" ? "es-CO" : DEFAULT_NUMBER_LOCALE;
+  const isCop = DEFAULT_CURRENCY === "COP";
   return new Intl.NumberFormat(intlLocale, {
     style: "currency",
     currency: DEFAULT_CURRENCY,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: isCop ? 0 : 2,
+    maximumFractionDigits: isCop ? 0 : 2,
   }).format(amount);
 }
 

@@ -70,8 +70,8 @@ export interface OrderPricingResult {
   changeDueCents: number | null;
 }
 
-export const FREE_DELIVERY_THRESHOLD_CENTS = 2500;
-export const STANDARD_DELIVERY_FEE_CENTS = 250;
+export const FREE_DELIVERY_THRESHOLD_CENTS = 5000000;
+export const STANDARD_DELIVERY_FEE_CENTS = 500000;
 
 export function calculateOrderPricing(
   items: OrderItemDraft[],
